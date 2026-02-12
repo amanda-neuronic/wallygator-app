@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+:root {
+  /* Premium & Fun Palette */
+  --color-primary: #FF8800;
+  /* Walygator Green - Nature & Adventure */
+  --color-secondary: #009B4D;
+  /* Aqualand Blue - Fresh & Water */
+  --color-accent: #FFC700;
+  /* Sunny Yellow - Fun & Energy */
+  --color-neutral: #F0F4F8;
+  /* Soft Cloud White - Clean Background */
+  --color-text: #1E293B;
+  /* Slate 800 - High Readability */
+  --color-dark-blue: #0e1c26;
+  /* Dark Blue - Logo & Icons on Scroll */
+}
+
+@theme inline {
+  --color-background: #ffffff;
+  --color-foreground: var(--color-text);
+
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-accent: var(--color-accent);
+
+  --font-sans: var(--font-montserrat), sans-serif;
+  --font-display: var(--font-montserrat), sans-serif;
+  /* Unify fonts for cleaner look */
+
+  --animate-bounce-gentle: bounce-gentle 2s infinite;
+
+  @keyframes bounce-gentle {
+
+    0%,
+    100% {
+      transform: translateY(-5%);
+      animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+    }
+
+    50% {
+      transform: translateY(0);
+      animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+    }
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+
+    33% {
+      transform: translate(30px, -30px) scale(1.1);
+    }
+
+    66% {
+      transform: translate(-20px, 20px) scale(0.9);
+    }
+  }
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
+
+/* Utilities */
+@utility card-base {
+  background: white;
+  border-radius: 1.5rem;
+  /* rounded-3xl equivalent */
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
+  /* Soft Premium Shadow */
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  /* Subtle border for definition */
+}
+
+@utility card-hover {
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  }
+}
+
+@utility container-padded {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
