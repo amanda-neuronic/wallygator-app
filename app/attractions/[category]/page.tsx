@@ -8,6 +8,7 @@ import Footer from "../../components/Footer";
 // Map URL params to keys
 const categoryMap: Record<string, "mechanical" | "aquatic"> = {
     "mecaniques": "mechanical",
+    "mecaniques-v2": "mechanical", // Variant with Green Gradient
     "acuaticas": "aquatic", // Handle potential spanish input 
     "aquatiques": "aquatic"
 };
@@ -25,6 +26,7 @@ const categoryDescriptions: Record<"mechanical" | "aquatic", string> = {
 export function generateStaticParams() {
     return [
         { category: 'mecaniques' },
+        { category: 'mecaniques-v2' },
         { category: 'aquatiques' },
     ];
 }
@@ -40,6 +42,17 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
     const title = categoryTitles[categoryKey];
     const description = categoryDescriptions[categoryKey];
     const items = attractions[categoryKey];
+
+    // Determine gradient based on category variant
+    const getGradient = () => {
+        if (category === 'aquatiques') {
+            // Blue Aquatic Theme
+            return 'bg-gradient-to-br from-[var(--aquatic-dark)]/90 via-[var(--aquatic-dark)]/85 to-[var(--aquatic-light)]/90';
+        }
+
+        // Walygator Green Theme (Default for Mechanical)
+        return 'bg-gradient-to-br from-[var(--mechanical-dark)]/90 via-[var(--mechanical-mid)]/85 to-[var(--mechanical-light)]/90';
+    };
 
     return (
         <main className="min-h-screen bg-white">
@@ -60,10 +73,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
                         priority
                     />
                     {/* Gradient Overlay for Readability */}
-                    <div className={`absolute inset-0 ${categoryKey === 'aquatic'
-                        ? 'bg-gradient-to-br from-sky-900/90 via-sky-800/85 to-cyan-900/90'
-                        : 'bg-gradient-to-br from-gray-900/90 via-gray-800/85 to-slate-900/90'
-                        }`} />
+                    <div className={`absolute inset-0 ${getGradient()}`} />
 
                     {/* Decorative Blur Elements */}
                     <div className="absolute top-0 right-0 w-1/2 h-full opacity-30 pointer-events-none">
@@ -96,7 +106,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
                 </div>
             </section>
 
-            <Footer />
+            <Footer variant={categoryKey === 'aquatic' ? 'aquatic' : 'mechanical'} />
         </main>
     );
 }

@@ -9,6 +9,7 @@ import Button from "../../../components/ui/Button";
 // Map URL params to keys
 const categoryMap: Record<string, "mechanical" | "aquatic"> = {
     "mecaniques": "mechanical",
+    "mecaniques-v2": "mechanical",
     "acuaticas": "aquatic",
     "aquatiques": "aquatic"
 };
@@ -23,12 +24,21 @@ export function generateStaticParams() {
 
     // Generate params for all attractions
     for (const [categoryKey, attractionList] of Object.entries(attractions)) {
+        // Base categories
         const urlCategory = categoryKey === 'mechanical' ? 'mecaniques' : 'aquatiques';
         for (const attraction of attractionList) {
             params.push({
                 category: urlCategory,
                 id: attraction.id
             });
+
+            // Add variant param for mechanical
+            if (categoryKey === 'mechanical') {
+                params.push({
+                    category: 'mecaniques-v2',
+                    id: attraction.id
+                });
+            }
         }
     }
 
@@ -56,12 +66,37 @@ export default async function AttractionPage({
 
     const categoryTitle = categoryTitles[categoryKey];
 
-    // Intensity color mapping
-    const intensityColors = {
-        "Extrême": "from-red-500 to-orange-500",
-        "Modéré": "from-yellow-500 to-orange-400",
-        "Familial": "from-green-500 to-emerald-500"
+    // Determine gradient based on category variant
+    const getGradient = () => {
+        if (categoryKey === 'aquatic') {
+            // Blue Aquatic Theme
+            return 'bg-gradient-to-br from-[var(--aquatic-dark)]/90 via-[var(--aquatic-dark)]/85 to-[var(--aquatic-light)]/90';
+        }
+
+        // Walygator Green Theme (Default for Mechanical)
+        return 'bg-gradient-to-br from-[var(--mechanical-dark)]/90 via-[var(--mechanical-mid)]/85 to-[var(--mechanical-light)]/90';
     };
+
+    // Universe-specific colors for CTA section and icons
+    const getUniverseColors = () => {
+        if (categoryKey === 'aquatic') {
+            return {
+                gradientFrom: 'var(--aquatic-dark)',
+                gradientTo: 'var(--aquatic-light)',
+                iconColor: 'text-blue-600'
+            };
+        }
+        return {
+            gradientFrom: 'var(--mechanical-dark)',
+            gradientTo: 'var(--mechanical-mid)',
+            iconColor: 'text-[var(--mechanical-dark)]'
+        };
+    };
+
+    const universeColors = getUniverseColors();
+
+    // Intensity badge - USA DEGRADADO CTA (funciona en ambos universos)
+    const intensityBadgeColor = "from-[var(--cta-orange)] to-[var(--cta-yellow)]";
 
     return (
         <main className="min-h-screen bg-white">
@@ -79,10 +114,7 @@ export default async function AttractionPage({
                         priority
                     />
                     {/* Gradient Overlay */}
-                    <div className={`absolute inset-0 ${categoryKey === 'aquatic'
-                        ? 'bg-gradient-to-br from-sky-900/90 via-sky-800/85 to-cyan-900/90'
-                        : 'bg-gradient-to-br from-gray-900/90 via-gray-800/85 to-slate-900/90'
-                        }`} />
+                    <div className={`absolute inset-0 ${getGradient()}`} />
 
                     {/* Decorative Blur */}
                     <div className="absolute top-0 right-0 w-1/2 h-full opacity-30 pointer-events-none">
@@ -118,7 +150,7 @@ export default async function AttractionPage({
                         {/* Quick Info Badges */}
                         <div className="flex flex-wrap gap-3 mt-6">
                             {/* Intensity Badge */}
-                            <div className={`flex items-center gap-2 px-4 py-2 bg-gradient-to-r ${intensityColors[attraction.intensity]} rounded-full shadow-lg`}>
+                            <div className={`flex items-center gap-2 px-4 py-2 bg-gradient-to-r ${intensityBadgeColor} rounded-full shadow-lg`}>
                                 <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
                                 </svg>
@@ -145,7 +177,7 @@ export default async function AttractionPage({
                             {/* Description Card */}
                             <div className="bg-gradient-to-br from-gray-50 to-white rounded-3xl p-8 border border-gray-100 shadow-lg">
                                 <div className="flex items-center gap-3 mb-4">
-                                    <div className="w-12 h-12 bg-[var(--color-primary)] rounded-2xl flex items-center justify-center">
+                                    <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{ background: `linear-gradient(to right, ${universeColors.gradientFrom}, ${universeColors.gradientTo})` }}>
                                         <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                                         </svg>
@@ -160,7 +192,7 @@ export default async function AttractionPage({
                             {/* Experience Card */}
                             <div className="bg-gradient-to-br from-gray-50 to-white rounded-3xl p-8 border border-gray-100 shadow-lg">
                                 <div className="flex items-center gap-3 mb-4">
-                                    <div className={`w-12 h-12 bg-gradient-to-r ${intensityColors[attraction.intensity]} rounded-2xl flex items-center justify-center`}>
+                                    <div className={`w-12 h-12 bg-gradient-to-r ${intensityBadgeColor} rounded-2xl flex items-center justify-center`}>
                                         <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                                         </svg>
@@ -169,19 +201,19 @@ export default async function AttractionPage({
                                 </div>
                                 <ul className="space-y-3">
                                     <li className="flex items-start gap-3">
-                                        <svg className="w-5 h-5 text-[var(--color-primary)] mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <svg className={`w-5 h-5 ${universeColors.iconColor} mt-0.5 shrink-0`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
                                         </svg>
                                         <span className="text-gray-600">Sensations {attraction.intensity.toLowerCase()}</span>
                                     </li>
                                     <li className="flex items-start gap-3">
-                                        <svg className="w-5 h-5 text-[var(--color-primary)] mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <svg className={`w-5 h-5 ${universeColors.iconColor} mt-0.5 shrink-0`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
                                         </svg>
                                         <span className="text-gray-600">Accessible {attraction.heightInv === "Aucune" ? "à tous" : `à partir de ${attraction.heightInv}`}</span>
                                     </li>
                                     <li className="flex items-start gap-3">
-                                        <svg className="w-5 h-5 text-[var(--color-primary)] mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <svg className={`w-5 h-5 ${universeColors.iconColor} mt-0.5 shrink-0`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
                                         </svg>
                                         <span className="text-gray-600">Sécurité maximale garantie</span>
@@ -190,8 +222,8 @@ export default async function AttractionPage({
                             </div>
                         </div>
 
-                        {/* CTA Section */}
-                        <div className="bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-secondary)] rounded-3xl p-8 md:p-12 text-center shadow-2xl">
+                        {/* CTA Section - Universe Aware */}
+                        <div className="rounded-3xl p-8 md:p-12 text-center shadow-2xl" style={{ background: `linear-gradient(to bottom right, ${universeColors.gradientFrom}, ${universeColors.gradientTo})` }}>
                             <h2 className="font-display font-black text-3xl md:text-4xl text-white mb-4">
                                 Prêt pour l'aventure ?
                             </h2>
@@ -200,7 +232,7 @@ export default async function AttractionPage({
                             </p>
                             <div className="flex flex-col sm:flex-row gap-4 justify-center">
                                 <Button
-                                    variant="accent"
+                                    variant="cta"
                                     size="lg"
                                     className="shadow-2xl font-black tracking-wide"
                                 >
@@ -221,7 +253,7 @@ export default async function AttractionPage({
                 </div>
             </section>
 
-            <Footer />
+            <Footer variant={categoryKey === 'aquatic' ? 'aquatic' : 'mechanical'} />
         </main>
     );
 }

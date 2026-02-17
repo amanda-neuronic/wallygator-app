@@ -52,8 +52,8 @@ export default function Pricing() {
                             </li>
                         </ul>
 
-                        <Button variant="secondary" className="w-full">
-                            Réserver
+                        <Button variant="cta" className="w-full">
+                            🎟️ Réserver
                         </Button>
                     </div>
 
@@ -104,8 +104,8 @@ export default function Pricing() {
                                 </li>
                             </ul>
 
-                            <Button variant="accent" size="lg" className="w-full shadow-2xl">
-                                J&apos;en profite
+                            <Button variant="cta" size="lg" className="w-full shadow-2xl">
+                                🎟️ J&apos;en profite
                             </Button>
                         </div>
                     </div>
@@ -113,7 +113,7 @@ export default function Pricing() {
                     {/* Tribu (Group) */}
                     <div className="card-base p-8 md:p-10 border-2 border-transparent hover:border-gray-200 text-left flex flex-col h-full bg-white">
                         <div className="mb-6">
-                            <span className="bg-[var(--color-accent)]/20 text-yellow-700 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">
+                            <span className="bg-[var(--mechanical-dark)]/10 text-[var(--mechanical-dark)] px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">
                                 Famille & Amis
                             </span>
                         </div>
@@ -140,8 +140,8 @@ export default function Pricing() {
                             </li>
                         </ul>
 
-                        <Button variant="secondary" className="w-full">
-                            Réserver
+                        <Button variant="cta" className="w-full">
+                            🎟️ Réserver
                         </Button>
                     </div>
                 </div>

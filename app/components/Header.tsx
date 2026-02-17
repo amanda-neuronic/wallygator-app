@@ -12,7 +12,7 @@ const navLinks = [
             { name: "Aquatiques", href: "/attractions/aquatiques", icon: "💦" }
         ]
     },
-    { name: "Tarifs", href: "#pricing" },
+    { name: "Tarifs", href: "/tarifs" },
     { name: "Infos", href: "#faq" },
     { name: "Accès", href: "#footer" },
 ];
@@ -97,10 +97,10 @@ export default function Header() {
                         </div>
                     ))}
                     <Button
-                        variant={scrolled ? "primary" : "secondary"}
-                        className={!scrolled ? "bg-white text-[#0e1c26] border-transparent hover:bg-gray-100 shadow-xl" : ""}
+                        variant="cta"
+                        className={!scrolled ? "shadow-2xl" : ""}
                     >
-                        Billetterie
+                        🎟️ Billetterie
                     </Button>
                 </nav>
 
@@ -141,7 +141,7 @@ export default function Header() {
                     className={`fixed inset-0 z-[110] flex flex-col items-center justify-center transition-all duration-500 ease-[cubic-bezier(0.87,0,0.13,1)] ${isMobileMenuOpen ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"}`}
                 >
                     {/* Background with Gradient & Pattern */}
-                    <div className={`absolute inset-0 bg-gradient-to-br from-[#009B4D] via-[#008f7a] to-[#00AEEF] transform transition-transform duration-500 origin-top-right ${isMobileMenuOpen ? "scale-100 rounded-none" : "scale-0 rounded-bl-[100%]"}`} />
+                    <div className={`absolute inset-0 bg-gradient-to-br from-[var(--mechanical-dark)] via-[var(--mechanical-mid)] to-[var(--aquatic-light)] transform transition-transform duration-500 origin-top-right ${isMobileMenuOpen ? "scale-100 rounded-none" : "scale-0 rounded-bl-[100%]"}`} />
 
                     <div className="relative z-[120] w-full h-[100dvh] overflow-y-auto flex flex-col items-center justify-center py-20 px-6">
                         {/* Main Links */}
@@ -188,7 +188,7 @@ export default function Header() {
                         {/* CTA Button - Enhanced */}
                         <div className={`w-full max-w-xs transition-all duration-500 delay-300 ${isMobileMenuOpen ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"}`}>
                             <Button
-                                variant="accent"
+                                variant="cta"
                                 size="lg"
                                 className="w-full shadow-2xl font-black tracking-wide"
                                 onClick={() => setIsMobileMenuOpen(false)}

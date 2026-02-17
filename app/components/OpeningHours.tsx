@@ -24,16 +24,16 @@ export default function OpeningHours() {
                     {/* Left: Status & Title */}
                     <div className="relative z-10 flex flex-col md:flex-row items-center md:items-start gap-6 text-center md:text-left">
                         <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10 shadow-inner">
-                            <Clock className="w-10 h-10 text-[var(--color-accent)]" />
+                            <Clock className="w-10 h-10 text-[var(--cta-orange)]" />
                         </div>
 
                         <div>
                             <div className="flex items-center justify-center md:justify-start gap-3 mb-2">
                                 <span className="relative flex h-3 w-3">
-                                    <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${isOpen ? 'bg-green-400' : 'bg-red-400'}`}></span>
-                                    <span className={`relative inline-flex rounded-full h-3 w-3 ${isOpen ? 'bg-green-500' : 'bg-red-500'}`}></span>
+                                    <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${isOpen ? 'bg-[var(--mechanical-light)]' : 'bg-red-500'}`}></span>
+                                    <span className={`relative inline-flex rounded-full h-3 w-3 ${isOpen ? 'bg-[var(--mechanical-dark)]' : 'bg-red-600'}`}></span>
                                 </span>
-                                <span className={`text-sm font-bold uppercase tracking-wider ${isOpen ? 'text-green-400' : 'text-red-400'}`}>
+                                <span className={`text-sm font-bold uppercase tracking-wider ${isOpen ? 'text-[var(--mechanical-dark)]' : 'text-red-600'}`}>
                                     {isOpen ? 'Ouvert Aujourd\'hui' : 'Fermé Aujourd\'hui'}
                                 </span>
                             </div>
@@ -58,7 +58,7 @@ export default function OpeningHours() {
                         </div>
 
                         <div className="flex gap-4 mt-2">
-                            <Button variant="primary" className="shadow-lg">
+                            <Button variant="secondary" className="shadow-lg">
                                 <Calendar className="w-4 h-4" />
                                 Calendrier & Horaires
                             </Button>

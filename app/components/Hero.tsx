@@ -31,8 +31,15 @@ export default function Hero({ variant = 'immersive' }: HeroProps) {
                         <div className="absolute top-0 right-0 w-full h-full bg-gradient-to-bl from-yellow-400/30 via-transparent to-transparent z-10 mix-blend-screen" />
                     </>
                 ) : (
-                    /* Immersive Variant - Dark Slate/Gray Gradient (High Contrast but Less Dark) */
-                    <div className="absolute inset-0 bg-gradient-to-br from-gray-900/80 via-gray-800/70 to-slate-900/80 z-10" />
+                    /* Immersive Variant - Symbiosis Overlay (Subtle Green + Blue accents) */
+                    <>
+                        {/* Base dark overlay for readability */}
+                        <div className="absolute inset-0 bg-gradient-to-br from-slate-900/75 via-gray-900/70 to-slate-800/75 z-10" />
+                        {/* Subtle green accent (left) */}
+                        <div className="absolute inset-0 bg-gradient-to-r from-[var(--mechanical-light)]/20 via-transparent to-transparent z-10" />
+                        {/* Subtle blue accent (right) */}
+                        <div className="absolute inset-0 bg-gradient-to-l from-[var(--aquatic-light)]/20 via-transparent to-transparent z-10" />
+                    </>
                 )}
             </div>
 
@@ -50,21 +57,21 @@ export default function Hero({ variant = 'immersive' }: HeroProps) {
                     <h1 className="font-display text-5xl sm:text-7xl lg:text-8xl font-black mb-6 leading-[0.9] text-white drop-shadow-xl">
                         FUN &
                         <br />
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-amber-400 drop-shadow-sm">
+                        <span className="text-white drop-shadow-2xl">
                             SPLASH
                         </span>
                     </h1>
 
-                    <p className="text-lg md:text-xl mb-10 max-w-lg font-medium text-white leading-relaxed drop-shadow-lg">
+                    <p className="text-lg md:text-xl mb-10 max-w-lg font-medium text-white/90 leading-relaxed drop-shadow-lg">
                         Le mix parfait entre sensations fortes et fraîcheur aquatique.
-                        <strong className="block mt-2 text-yellow-300 drop-shadow-md">Walygator + Aqualand = 1 Billet</strong>
+                        <strong className="block mt-2 text-white drop-shadow-md">Walygator + Aqualand = 1 Billet</strong>
                     </p>
                 </div>
 
                 {/* Right Column: Ticket Module (High Conversion Area) */}
                 <div className="w-full max-w-md mx-auto lg:mr-0 bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 shadow-2xl relative animate-float">
                     {/* Badge */}
-                    <div className="absolute -top-4 right-6 bg-[var(--color-accent)] text-[var(--color-text)] px-4 py-1 rounded-full text-xs font-black uppercase tracking-wide shadow-lg transform rotate-2">
+                    <div className="absolute -top-4 right-6 bg-gradient-to-r from-[var(--cta-orange)] to-[var(--cta-yellow)] text-white px-4 py-1 rounded-full text-xs font-black uppercase tracking-wide shadow-xl transform rotate-2">
                         Meilleure Offre
                     </div>
 
@@ -90,8 +97,8 @@ export default function Hero({ variant = 'immersive' }: HeroProps) {
                         </div>
                     </div>
 
-                    <Button variant="primary" className="w-full h-14 text-lg bg-[var(--color-accent)] text-[var(--color-text)] hover:bg-white hover:text-[var(--color-primary)] border-none shadow-xl shadow-[var(--color-accent)]/20">
-                        Réserver Maintenant
+                    <Button variant="cta" className="w-full h-14 text-lg shadow-2xl">
+                        🎟️ Réserver Maintenant
                     </Button>
 
                     <p className="text-center text-white/60 text-[10px] mt-4 font-medium">

@@ -1,28 +1,75 @@
 @import "tailwindcss";
 
 :root {
-  /* Premium & Fun Palette */
-  --color-primary: #FF8800;
-  /* Walygator Green - Nature & Adventure */
-  --color-secondary: #009B4D;
-  /* Aqualand Blue - Fresh & Water */
-  --color-accent: #FFC700;
-  /* Sunny Yellow - Fun & Energy */
+  /* ========================================
+     WALYGATOR 2026 - DESIGN SYSTEM
+     ======================================== */
+
+  /* MECHANICAL UNIVERSE (Verde Walygator) - VIBRANT */
+  --mechanical-dark: #00A651;
+  /* Verde Vibrante (más visible) */
+  --mechanical-mid: #3e9b4e;
+  /* Verde Medio */
+  --mechanical-light: #7ed957;
+  /* Verde Claro Brillante */
+
+  /* AQUATIC UNIVERSE (Azul Aqualand) */
+  --aquatic-dark: #004f9f;
+  /* Base Azul Oscuro */
+  --aquatic-light: #61c4f1;
+  /* Azul Claro */
+
+  /* CONVERSION/CTA (Universal - Naranja profundo para legibilidad) */
+  /* --cta-orange: #e67817; */
+  --cta-orange: #f18606;
+  /* Naranja Profundo (mejor contraste) */
+  /* --cta-yellow: #f59e0b; */
+  --cta-yellow: #ffd429;
+  /* Ámbar (menos brillante) */
+
+  /* SEMANTIC TOKENS */
+  --color-text-title: #0a0a0a;
+  /* Títulos - nearly black */
+  --color-text-body: #3f3f46;
+  /* Body text - Zinc 700 */
+  --color-text-muted: #71717a;
+  /* Muted text - Zinc 500 */
+
+  --color-surface-base: #ffffff;
+  /* White background */
+  --color-surface-elevated: #f4f4f5;
+  /* Zinc 100 */
+
+  --color-border-subtle: rgba(0, 0, 0, 0.08);
+  --color-border-default: rgba(0, 0, 0, 0.12);
+
+  /* DEPRECATED - mantener temporalmente para compatibilidad */
+  --color-primary: #00A651;
+  /* DEPRECATED: usar --mechanical-dark */
+  --color-secondary: #3e9b4e;
+  /* DEPRECATED: usar --mechanical-mid */
+  --color-accent: #f59e0b;
+  /* DEPRECATED: usar --cta-yellow */
   --color-neutral: #F0F4F8;
-  /* Soft Cloud White - Clean Background */
   --color-text: #1E293B;
-  /* Slate 800 - High Readability */
   --color-dark-blue: #0e1c26;
-  /* Dark Blue - Logo & Icons on Scroll */
 }
 
 @theme inline {
-  --color-background: #ffffff;
-  --color-foreground: var(--color-text);
+  --color-background: var(--color-surface-base);
+  --color-foreground: var(--color-text-body);
 
-  --color-primary: var(--color-primary);
-  --color-secondary: var(--color-secondary);
-  --color-accent: var(--color-accent);
+  /* Mechanical Theme */
+  --color-primary: var(--mechanical-dark);
+  --color-secondary: var(--mechanical-mid);
+
+  /* CTA/Conversion */
+  --color-cta-from: var(--cta-orange);
+  --color-cta-to: var(--cta-yellow);
+
+  /* Aquatic aliases (mantener para gradientes de footer) */
+  --color-aquatic-start: var(--aquatic-dark);
+  --color-aquatic-end: var(--aquatic-light);
 
   --font-sans: var(--font-montserrat), sans-serif;
   --font-display: var(--font-montserrat), sans-serif;

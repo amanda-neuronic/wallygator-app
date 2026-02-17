@@ -15,7 +15,7 @@ const orbitron = Orbitron({
 });
 
 export const metadata: Metadata = {
-  title: "NeoPark France",
+  title: "Walygator France",
   description: "Experience the thrill of the future.",
 };
 
