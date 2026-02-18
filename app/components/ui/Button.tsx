@@ -24,14 +24,14 @@ export default function Button({
     };
 
     const variants = {
-        // 🎟️ CTA/CONVERSION - Orange Gradient (UNIVERSAL - tickets, reservas)
-        cta: "bg-gradient-to-r from-[var(--cta-orange)] to-[var(--cta-yellow)] text-white shadow-lg hover:shadow-xl hover:-translate-y-0.5 hover:brightness-110 border-none font-extrabold",
+        // 🎟️ CTA/CONVERSION - Charte Web 2026 Orange→Yellow Gradient (28.83% transition)
+        cta: "bg-gradient-waly-cta-horizontal text-white shadow-lg hover:shadow-xl hover:-translate-y-0.5 hover:brightness-110 border-none font-extrabold",
 
-        // 💚 PRIMARY - Mechanical Green (acciones principales)
-        primary: "bg-gradient-to-r from-[var(--mechanical-dark)] to-[var(--mechanical-mid)] text-white shadow-lg hover:shadow-xl hover:-translate-y-0.5 hover:brightness-110",
+        // 💚 PRIMARY - Charte Web 2026 Verde Principal Gradient (9% anchor)
+        primary: "bg-gradient-waly-green-horizontal text-white shadow-lg hover:shadow-xl hover:-translate-y-0.5 hover:brightness-110",
 
-        // 🔲 SECONDARY - Green Gradient (acciones secundarias pero visibles)
-        secondary: "bg-gradient-to-r from-[var(--mechanical-dark)] to-[var(--mechanical-mid)] text-white shadow-lg hover:shadow-xl hover:-translate-y-0.5 hover:brightness-110",
+        // 🔲 SECONDARY - Verde Principal (mismo que primary)
+        secondary: "bg-gradient-waly-green-horizontal text-white shadow-lg hover:shadow-xl hover:-translate-y-0.5 hover:brightness-110",
 
         // 📋 OUTLINE - Universe-aware outline (informacional)
         outline: "bg-transparent border-2 border-current hover:bg-white/10 shadow-sm",
@@ -39,11 +39,11 @@ export default function Button({
         // 👻 GHOST - Minimal (acciones terciarias)
         ghost: "bg-transparent text-[var(--color-text-body)] hover:bg-[var(--color-surface-elevated)]",
 
-        // 🟢 MECHANICAL - Green universe theme
-        mechanical: "bg-gradient-to-r from-[var(--mechanical-dark)] to-[var(--mechanical-mid)] text-white shadow-lg hover:shadow-xl hover:-translate-y-0.5 hover:brightness-110",
+        // 🟢 MECHANICAL - Charte Web 2026 Verde Principal
+        mechanical: "bg-gradient-waly-green-horizontal text-white shadow-lg hover:shadow-xl hover:-translate-y-0.5 hover:brightness-110",
 
-        // 🔵 AQUATIC - Blue universe theme
-        aquatic: "bg-gradient-to-r from-[var(--aquatic-dark)] to-blue-500 text-white shadow-lg hover:shadow-xl hover:-translate-y-0.5 hover:brightness-110",
+        // 🔵 AQUATIC - Charte Web 2026 Azul Aquatique
+        aquatic: "bg-gradient-aqua-blue-horizontal text-white shadow-lg hover:shadow-xl hover:-translate-y-0.5 hover:brightness-110",
     };
 
     return (

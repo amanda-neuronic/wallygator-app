@@ -2,30 +2,31 @@
 
 :root {
   /* ========================================
-     WALYGATOR 2026 - DESIGN SYSTEM
+     WALYGATOR 2026 - CHARTE WEB OFFICIELLE
+     Colores exactos según manual de marca
      ======================================== */
 
-  /* MECHANICAL UNIVERSE (Verde Walygator) - VIBRANT */
-  --mechanical-dark: #00A651;
-  /* Verde Vibrante (más visible) */
-  --mechanical-mid: #3e9b4e;
-  /* Verde Medio */
-  --mechanical-light: #7ed957;
-  /* Verde Claro Brillante */
+  /* PARC D'ATTRACTIONS (Walygator) */
+  --waly-green-dark: #02664b;
+  /* Official: Verde oscuro marca */
+  --waly-green-mid: #3e9b4e;
+  /* Official: Verde medio */
+  --waly-green-light: #79b749;
+  /* Official: Verde claro */
+  --waly-orange: #f18606;
+  /* Official: Naranja CTA */
+  --waly-yellow: #ffd429;
+  /* Official: Amarillo CTA + Coexistencia */
 
-  /* AQUATIC UNIVERSE (Azul Aqualand) */
-  --aquatic-dark: #004f9f;
-  /* Base Azul Oscuro */
-  --aquatic-light: #61c4f1;
-  /* Azul Claro */
-
-  /* CONVERSION/CTA (Universal - Naranja profundo para legibilidad) */
-  /* --cta-orange: #e67817; */
-  --cta-orange: #f18606;
-  /* Naranja Profundo (mejor contraste) */
-  /* --cta-yellow: #f59e0b; */
-  --cta-yellow: #ffd429;
-  /* Ámbar (menos brillante) */
+  /* PARC AQUATIQUE (Aqualand) */
+  --aqua-blue-dark: #004f9f;
+  /* Official: Azul oscuro */
+  --aqua-blue-light: #61c4f1;
+  /* Official: Azul claro */
+  --aqua-yellow: #fdc52c;
+  /* Official: Amarillo aquatic (SOLO páginas 100% aquatic) */
+  --aqua-yellow-light: #ffe166;
+  /* Official: Amarillo claro aquatic (SOLO páginas 100% aquatic) */
 
   /* SEMANTIC TOKENS */
   --color-text-title: #0a0a0a;
@@ -43,37 +44,48 @@
   --color-border-subtle: rgba(0, 0, 0, 0.08);
   --color-border-default: rgba(0, 0, 0, 0.12);
 
-  /* DEPRECATED - mantener temporalmente para compatibilidad */
-  --color-primary: #00A651;
-  /* DEPRECATED: usar --mechanical-dark */
-  --color-secondary: #3e9b4e;
-  /* DEPRECATED: usar --mechanical-mid */
-  --color-accent: #f59e0b;
-  /* DEPRECATED: usar --cta-yellow */
-  --color-neutral: #F0F4F8;
-  --color-text: #1E293B;
-  --color-dark-blue: #0e1c26;
+  /* DEPRECATED - Mantener temporalmente para migración gradual */
+  --mechanical-dark: var(--waly-green-dark);
+  --mechanical-mid: var(--waly-green-mid);
+  --mechanical-light: var(--waly-green-light);
+  --aquatic-dark: var(--aqua-blue-dark);
+  --aquatic-light: var(--aqua-blue-light);
+  --cta-orange: var(--waly-orange);
+  --cta-yellow: var(--waly-yellow);
 }
 
 @theme inline {
   --color-background: var(--color-surface-base);
   --color-foreground: var(--color-text-body);
 
-  /* Mechanical Theme */
-  --color-primary: var(--mechanical-dark);
-  --color-secondary: var(--mechanical-mid);
+  /* Charte Web 2026 - Paleta Oficial */
+  --color-waly-green-dark: var(--waly-green-dark);
+  --color-waly-green-mid: var(--waly-green-mid);
+  --color-waly-green-light: var(--waly-green-light);
+  --color-waly-orange: var(--waly-orange);
+  --color-waly-yellow: var(--waly-yellow);
 
-  /* CTA/Conversion */
-  --color-cta-from: var(--cta-orange);
-  --color-cta-to: var(--cta-yellow);
+  --color-aqua-blue-dark: var(--aqua-blue-dark);
+  --color-aqua-blue-light: var(--aqua-blue-light);
+  --color-aqua-yellow: var(--aqua-yellow);
+  --color-aqua-yellow-light: var(--aqua-yellow-light);
 
-  /* Aquatic aliases (mantener para gradientes de footer) */
-  --color-aquatic-start: var(--aquatic-dark);
-  --color-aquatic-end: var(--aquatic-light);
+  /* Aliases for Tailwind utilities */
+  --color-primary: var(--waly-green-dark);
+  --color-secondary: var(--waly-green-mid);
+  --color-cta-from: var(--waly-orange);
+  --color-cta-to: var(--waly-yellow);
 
-  --font-sans: var(--font-montserrat), sans-serif;
-  --font-display: var(--font-montserrat), sans-serif;
-  /* Unify fonts for cleaner look */
+  /* Typography System - Charte Web 2026 */
+  --font-montserrat: "Montserrat", sans-serif;
+  --font-lithos: "lithos-pro", Arial, sans-serif;
+
+  --font-display: var(--font-lithos);
+  /* H1-H3: Lithos Pro */
+  --font-body: var(--font-montserrat);
+  /* H4+/Body: Montserrat */
+  --font-sans: var(--font-body);
+  /* Default body font */
 
   --animate-bounce-gentle: bounce-gentle 2s infinite;
 
@@ -108,10 +120,165 @@
   }
 }
 
+/* ========================================
+   CHARTE WEB 2026 - GRADIENT UTILITIES
+   Gamme des dégradés avec points d'anclage exacts
+   ======================================== */
+
+.bg-gradient-waly-green {
+  /* Verde Principal (Pág. 6) - Anclaje inicial 9% */
+  background: linear-gradient(135deg,
+      var(--color-waly-green-dark) 9%,
+      var(--color-waly-green-mid) 50%,
+      var(--color-waly-green-light) 100%);
+}
+
+.bg-gradient-waly-cta {
+  /* Naranja/Amarillo (Pág. 6) - Transición clave 28.83% */
+  background: linear-gradient(135deg,
+      var(--color-waly-orange) 0%,
+      var(--color-waly-orange) 28.83%,
+      var(--color-waly-yellow) 100%);
+}
+
+.bg-gradient-aqua-blue {
+  /* Azul Aquatique (Pág. 7) */
+  background: linear-gradient(135deg,
+      var(--color-aqua-blue-dark) 0%,
+      var(--color-aqua-blue-light) 100%);
+}
+
+.bg-gradient-aqua-yellow {
+  /* Amarillo Aquatique (Pág. 7) - SOLO para páginas 100% aquatic */
+  background: linear-gradient(135deg,
+      var(--color-aqua-yellow-dark) 0%,
+      var(--color-aqua-yellow-light) 100%);
+}
+
+/* Variantes direccionales para flexibilidad */
+.bg-gradient-waly-green-horizontal {
+  background: linear-gradient(to right,
+      var(--color-waly-green-dark) 9%,
+      var(--color-waly-green-mid) 50%,
+      var(--color-waly-green-light) 100%);
+}
+
+.bg-gradient-waly-cta-horizontal {
+  background: linear-gradient(to right,
+      var(--color-waly-orange) 0%,
+      var(--color-waly-orange) 28.83%,
+      var(--color-waly-yellow) 100%);
+}
+
+.bg-gradient-aqua-blue-horizontal {
+  background: linear-gradient(to right,
+      var(--color-aqua-blue-dark) 0%,
+      var(--color-aqua-blue-light) 100%);
+}
+
+/* ========================================
+   TYPOGRAPHY UTILITIES - CHARTE WEB 2026
+   ======================================== */
+
+/* Títulos principales - Lithos Pro */
+h1,
+h2,
+h3,
+.heading-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+/* Cuerpo de texto - Montserrat */
+body,
+p,
+span,
+.text-body {
+  font-family: var(--font-body);
+}
+
+/* Pesos recomendados Montserrat */
+.font-medium {
+  font-weight: 500;
+  /* Medium - lectura estándar */
+}
+
+.font-semibold {
+  font-weight: 600;
+  /* SemiBold - énfasis */
+}
+
+/* ========================================
+   BRAND GUIDELINES - SPACING & CONTRAST
+   ======================================== */
+
+/* Zona de respiración del logo (1/4 de altura) */
+.logo-breathing-zone {
+  padding: calc(var(--logo-height, 40px) / 4);
+}
+
+/* Contorno blanco para fondos oscuros */
+.text-outline-white {
+  text-shadow:
+    -1px -1px 0 #fff,
+    1px -1px 0 #fff,
+    -1px 1px 0 #fff,
+    1px 1px 0 #fff,
+    0 0 4px rgba(255, 255, 255, 0.5);
+}
+
+/* Contenedor con fondo blanco para legibilidad */
+.bg-white-contrast {
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+}
+
+/* ========================================
+   LEGACY UTILITIES
+   ======================================== */
+
 body {
   background: var(--color-background);
   color: var(--color-foreground);
   font-family: var(--font-sans);
+}
+
+/* ========================================
+   TYPOGRAPHY HIERARCHY - BRAND MANUAL
+   ======================================== */
+
+/* H1-H3: Lithos Pro (Display) */
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  /* Bold */
+  letter-spacing: -0.02em;
+  /* Tight spacing for impact */
+  line-height: 1.1;
+}
+
+/* H4-H6 + Body: Montserrat */
+h4,
+h5,
+h6,
+body,
+p,
+.font-body {
+  font-family: var(--font-body);
+  font-weight: 500;
+  /* Medium - lectura estándar */
+  line-height: 1.6;
+}
+
+/* Énfasis: SemiBold */
+strong,
+b,
+.font-semibold {
+  font-weight: 600;
+  /* SemiBold */
 }
 
 /* Utilities */

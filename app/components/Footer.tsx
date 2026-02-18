@@ -8,19 +8,12 @@ interface FooterProps {
 }
 
 export default function Footer({ variant = 'default' }: FooterProps) {
-    const getGradient = () => {
-        if (variant === 'aquatic') {
-            return 'bg-gradient-to-br from-[var(--aquatic-dark)] via-[var(--aquatic-dark)] to-[var(--aquatic-light)]';
-        }
-        if (variant === 'mechanical') {
-            return 'bg-gradient-to-br from-[var(--mechanical-dark)] via-[var(--mechanical-mid)] to-[var(--mechanical-light)]';
-        }
-        // Default / Symbiosis / Global Brand (Green -> Blue)
-        return 'bg-gradient-to-br from-[var(--mechanical-dark)] via-[#008c7a] to-[var(--aquatic-dark)]';
-    };
+    // Minimal design: Slate gradient for all variants
+    // Subtle, professional, high contrast
+    const footerBg = 'bg-gradient-to-b from-slate-800 to-slate-900';
 
     return (
-        <footer className={`${getGradient()} text-white overflow-hidden relative`}>
+        <footer className={`${footerBg} text-white overflow-hidden relative`}>
             {/* Newsletter Section - CRO Push */}
             <div className="border-b border-white/10">
                 <div className="container-padded py-16">
@@ -52,11 +45,11 @@ export default function Footer({ variant = 'default' }: FooterProps) {
                     {/* Brand */}
                     <div>
                         <Link href="/" className="inline-block mb-6 group">
-                            <span className="font-display font-black text-3xl tracking-tighter text-white drop-shadow-md">
+                            <span className="font-display font-black text-3xl tracking-tighter text-white">
                                 Walygator<span className="text-[var(--cta-orange)]">.</span>
                             </span>
                         </Link>
-                        <p className="text-white/80 text-sm leading-relaxed mb-6">
+                        <p className="text-white/70 text-sm leading-relaxed mb-6">
                             La destination n°1 pour les familles en quête d&apos;aventures inoubliables.
                             Vivez des émotions garanties au cœur de la nature.
                         </p>
@@ -79,30 +72,30 @@ export default function Footer({ variant = 'default' }: FooterProps) {
 
                     {/* Quick Links */}
                     <div>
-                        <h4 className="font-bold text-lg mb-6 text-white drop-shadow-sm">Le Parc</h4>
-                        <ul className="space-y-4 text-white/80 text-sm">
-                            <li><a href="#attractions" className="hover:text-white font-medium transition-colors">Attractions</a></li>
-                            <li><a href="#services" className="hover:text-white font-medium transition-colors">Restaurants & Boutiques</a></li>
-                            <li><a href="#" className="hover:text-white font-medium transition-colors">Plan du parc</a></li>
-                            <li><a href="#" className="hover:text-white font-medium transition-colors">Calendrier & Horaires</a></li>
+                        <h4 className="font-bold text-lg mb-6 text-white">Le Parc</h4>
+                        <ul className="space-y-4 text-white/70 text-sm">
+                            <li><a href="#attractions" className="hover:text-[var(--mechanical-light)] font-medium transition-colors">Attractions</a></li>
+                            <li><a href="#services" className="hover:text-[var(--mechanical-light)] font-medium transition-colors">Restaurants & Boutiques</a></li>
+                            <li><a href="#" className="hover:text-[var(--mechanical-light)] font-medium transition-colors">Plan du parc</a></li>
+                            <li><a href="#" className="hover:text-[var(--mechanical-light)] font-medium transition-colors">Calendrier & Horaires</a></li>
                         </ul>
                     </div>
 
                     {/* Infos */}
                     <div>
-                        <h4 className="font-bold text-lg mb-6 text-white drop-shadow-sm">Infos Pratiques</h4>
-                        <ul className="space-y-4 text-white/80 text-sm">
-                            <li><a href="#pricing" className="hover:text-white font-medium transition-colors">Billetterie</a></li>
-                            <li><a href="#access" className="hover:text-white font-medium transition-colors">Comment venir ?</a></li>
-                            <li><a href="#faq" className="hover:text-white font-medium transition-colors">FAQ</a></li>
-                            <li><a href="#" className="hover:text-white font-medium transition-colors">Accessibilité PMR</a></li>
+                        <h4 className="font-bold text-lg mb-6 text-white">Infos Pratiques</h4>
+                        <ul className="space-y-4 text-white/70 text-sm">
+                            <li><a href="#pricing" className="hover:text-[var(--mechanical-light)] font-medium transition-colors">Billetterie</a></li>
+                            <li><a href="#access" className="hover:text-[var(--mechanical-light)] font-medium transition-colors">Comment venir ?</a></li>
+                            <li><a href="#faq" className="hover:text-[var(--mechanical-light)] font-medium transition-colors">FAQ</a></li>
+                            <li><a href="#" className="hover:text-[var(--mechanical-light)] font-medium transition-colors">Accessibilité PMR</a></li>
                         </ul>
                     </div>
 
                     {/* Contact */}
                     <div>
-                        <h4 className="font-bold text-lg mb-6 text-white drop-shadow-sm">Contact</h4>
-                        <ul className="space-y-4 text-white/80 text-sm">
+                        <h4 className="font-bold text-lg mb-6 text-white">Contact</h4>
+                        <ul className="space-y-4 text-white/70 text-sm">
                             <li className="flex items-start gap-3">
                                 <span className="text-white mt-1">
                                     <MapPin className="w-5 h-5" />
@@ -126,13 +119,13 @@ export default function Footer({ variant = 'default' }: FooterProps) {
                 </div>
 
                 {/* Bottom Footer */}
-                <div className="border-t border-white/20 pt-8 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-white/70">
+                <div className="border-t border-white/20 pt-8 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-white/50">
                     <p>© 2026 Walygator France. Tous droits réservés.</p>
                     <div className="flex gap-6 font-medium">
-                        <a href="#" className="hover:text-white transition-colors">Mentions Légales</a>
-                        <a href="#" className="hover:text-white transition-colors">CGV</a>
-                        <a href="#" className="hover:text-white transition-colors">Politique de Confidentialité</a>
-                        <a href="#" className="hover:text-white transition-colors">Recrutement</a>
+                        <a href="#" className="hover:text-[var(--mechanical-light)] transition-colors">Mentions Légales</a>
+                        <a href="#" className="hover:text-[var(--mechanical-light)] transition-colors">CGV</a>
+                        <a href="#" className="hover:text-[var(--mechanical-light)] transition-colors">Politique de Confidentialité</a>
+                        <a href="#" className="hover:text-[var(--mechanical-light)] transition-colors">Recrutement</a>
                     </div>
                     {/* Payment Icons */}
                     <div className="flex items-center gap-3">

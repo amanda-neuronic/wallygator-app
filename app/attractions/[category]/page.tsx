@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import { attractions } from "../../lib/attractions";
 import AttractionCard from "../../components/AttractionCard";
+import AttractionFilter from "../../components/AttractionFilter";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 
@@ -31,8 +32,17 @@ export function generateStaticParams() {
     ];
 }
 
-export default async function CategoryPage({ params }: { params: Promise<{ category: string }> }) {
+export default async function CategoryPage({
+    params,
+    searchParams,
+}: {
+    params: Promise<{ category: string }>;
+    searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
     const { category } = await params;
+    const resolvedSearchParams = await searchParams;
+    const filter = (resolvedSearchParams.filter as string) || "all";
+
     const categoryKey = categoryMap[category];
 
     if (!categoryKey) {
@@ -41,7 +51,28 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
 
     const title = categoryTitles[categoryKey];
     const description = categoryDescriptions[categoryKey];
-    const items = attractions[categoryKey];
+    const allItems = attractions[categoryKey];
+
+    // Filter Logic
+    const items = allItems.filter((item) => {
+        if (filter === "all") return true;
+
+        if (categoryKey === "mechanical") {
+            if (filter === "frissons") return item.intensity === "Extrême";
+            if (filter === "famille") return item.intensity === "Familial" || item.intensity === "Modéré";
+            if (filter === "enfants") return item.intensity === "Familial"; // Broad mapping for now
+            if (filter === "spectacles") return item.category.toLowerCase().includes("spectacle");
+        }
+
+        if (categoryKey === "aquatic") {
+            if (filter === "sensations") return item.intensity === "Extrême";
+            if (filter === "famille") return item.intensity === "Familial" || item.intensity === "Modéré";
+            if (filter === "enfants") return item.intensity === "Familial";
+            if (filter === "detente") return item.intensity === "Familial" && item.category !== "Toboggan"; // Approximation
+        }
+
+        return true;
+    });
 
     // Determine gradient based on category variant
     const getGradient = () => {
@@ -95,13 +126,24 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
                 </div>
             </section>
 
+            {/* Filter Section */}
+            <section className="pt-12 pb-4 container-padded">
+                <AttractionFilter variant={categoryKey} />
+            </section>
+
             {/* Content Grid */}
-            <section className="py-20">
+            <section className="pb-20 pt-4">
                 <div className="container-padded">
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        {items.map((attr) => (
-                            <AttractionCard key={attr.id} attraction={attr} />
-                        ))}
+                        {items.length > 0 ? (
+                            items.map((attr) => (
+                                <AttractionCard key={attr.id} attraction={attr} />
+                            ))
+                        ) : (
+                            <div className="col-span-full text-center py-12 text-gray-500">
+                                <p className="text-xl">Aucune attraction ne correspond à ce filtre.</p>
+                            </div>
+                        )}
                     </div>
                 </div>
             </section>
