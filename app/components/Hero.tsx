@@ -17,30 +17,17 @@ export default function Hero({ variant = 'immersive' }: HeroProps) {
                     />
                 </div>
 
-                {variant === 'sunny' ? (
-                    <>
-                        {/* Overlay Gradient - Fun & Sunny but Readable */}
-                        {/* 1. Global Brightening (Blue tint) */}
-                        <div className="absolute inset-0 bg-sky-500/10 mix-blend-overlay z-10" />
+                {/* 1. Base dark overlay — brand-green tinted for cohesion */}
+                <div className="absolute inset-0 bg-[#02664b]/55 z-10" />
 
-                        {/* 2. Text Readability Gradient (Darker blue top for Header, Darker teal bottom/left for Hero Text) */}
-                        <div className="absolute inset-0 bg-gradient-to-b from-sky-900/60 via-transparent to-teal-900/60 z-10" />
-                        <div className="absolute inset-0 bg-gradient-to-r from-teal-900/40 via-transparent to-transparent z-10" />
+                {/* 2. Bottom-up gradient for text readability */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#02664b]/90 via-[#02664b]/30 to-transparent z-10" />
 
-                        {/* Sun Flare Effect - Top Right */}
-                        <div className="absolute top-0 right-0 w-full h-full bg-gradient-to-bl from-yellow-400/30 via-transparent to-transparent z-10 mix-blend-screen" />
-                    </>
-                ) : (
-                    /* Immersive Variant - Symbiosis Overlay (Subtle Green + Blue accents) */
-                    <>
-                        {/* Base dark overlay for readability */}
-                        <div className="absolute inset-0 bg-gradient-to-br from-slate-900/75 via-gray-900/70 to-slate-800/75 z-10" />
-                        {/* Subtle green accent (left) */}
-                        <div className="absolute inset-0 bg-gradient-to-r from-[var(--mechanical-light)]/20 via-transparent to-transparent z-10" />
-                        {/* Subtle blue accent (right) */}
-                        <div className="absolute inset-0 bg-gradient-to-l from-[var(--aquatic-light)]/20 via-transparent to-transparent z-10" />
-                    </>
-                )}
+                {/* 3. Top strip for header readability */}
+                <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-transparent z-10" />
+
+                {/* 4. Subtle warm accent top-right (brand yellow, very faint) */}
+                <div className="absolute inset-0 bg-gradient-to-bl from-[#FFD700]/10 via-transparent to-transparent z-10" />
             </div>
 
             {/* Content */}
@@ -118,7 +105,7 @@ export default function Hero({ variant = 'immersive' }: HeroProps) {
                 >
                     <path
                         d="M0,64L48,69.3C96,75,192,85,288,80C384,75,480,53,576,48C672,43,768,53,864,64C960,75,1056,85,1152,80C1248,75,1344,53,1392,42.7L1440,32L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z"
-                        className="fill-[var(--color-neutral)]"
+                        className="fill-[var(--color-surface-base)]"
                     ></path>
                 </svg>
             </div>

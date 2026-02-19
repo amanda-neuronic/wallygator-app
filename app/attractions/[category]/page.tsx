@@ -1,28 +1,11 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { attractions } from "../../lib/attractions";
+import { categoryMap, getUniverseTheme, type UniverseKey } from "../../lib/universe-theme";
 import AttractionCard from "../../components/AttractionCard";
 import AttractionFilter from "../../components/AttractionFilter";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
-
-// Map URL params to keys
-const categoryMap: Record<string, "mechanical" | "aquatic"> = {
-    "mecaniques": "mechanical",
-    "mecaniques-v2": "mechanical", // Variant with Green Gradient
-    "acuaticas": "aquatic", // Handle potential spanish input 
-    "aquatiques": "aquatic"
-};
-
-const categoryTitles: Record<"mechanical" | "aquatic", string> = {
-    mechanical: "Attractions Mécaniques",
-    aquatic: "Attractions Aquatiques"
-};
-
-const categoryDescriptions: Record<"mechanical" | "aquatic", string> = {
-    mechanical: "Des montagnes russes aux chaises volantes, découvrez nos attractions pour tous les goûts et tous les âges.",
-    aquatic: "Plongez dans l'aventure avec nos toboggans, piscines à vagues et rivières sauvages."
-};
 
 export function generateStaticParams() {
     return [
@@ -49,8 +32,7 @@ export default async function CategoryPage({
         notFound();
     }
 
-    const title = categoryTitles[categoryKey];
-    const description = categoryDescriptions[categoryKey];
+    const theme = getUniverseTheme(categoryKey);
     const allItems = attractions[categoryKey];
 
     // Filter Logic
@@ -60,7 +42,7 @@ export default async function CategoryPage({
         if (categoryKey === "mechanical") {
             if (filter === "frissons") return item.intensity === "Extrême";
             if (filter === "famille") return item.intensity === "Familial" || item.intensity === "Modéré";
-            if (filter === "enfants") return item.intensity === "Familial"; // Broad mapping for now
+            if (filter === "enfants") return item.intensity === "Familial";
             if (filter === "spectacles") return item.category.toLowerCase().includes("spectacle");
         }
 
@@ -68,28 +50,17 @@ export default async function CategoryPage({
             if (filter === "sensations") return item.intensity === "Extrême";
             if (filter === "famille") return item.intensity === "Familial" || item.intensity === "Modéré";
             if (filter === "enfants") return item.intensity === "Familial";
-            if (filter === "detente") return item.intensity === "Familial" && item.category !== "Toboggan"; // Approximation
+            if (filter === "detente") return item.intensity === "Familial" && item.category !== "Toboggan";
         }
 
         return true;
     });
 
-    // Determine gradient based on category variant
-    const getGradient = () => {
-        if (category === 'aquatiques') {
-            // Blue Aquatic Theme
-            return 'bg-gradient-to-br from-[var(--aquatic-dark)]/90 via-[var(--aquatic-dark)]/85 to-[var(--aquatic-light)]/90';
-        }
-
-        // Walygator Green Theme (Default for Mechanical)
-        return 'bg-gradient-to-br from-[var(--mechanical-dark)]/90 via-[var(--mechanical-mid)]/85 to-[var(--mechanical-light)]/90';
-    };
-
     return (
-        <main className="min-h-screen bg-white">
+        <main className={`min-h-screen bg-white ${theme.themeClass}`}>
             <Header />
 
-            {/* Enhanced Hero with Background Image */}
+            {/* Enhanced Hero with Universe-Themed Background */}
             <section className="relative pt-32 pb-16 overflow-hidden">
                 {/* Background Image */}
                 <div className="absolute inset-0 z-0">
@@ -98,18 +69,20 @@ export default async function CategoryPage({
                             ? '/images/Walygator-SO-ete-2024_1920px_0107.jpg'
                             : '/images/Walygator-SO-ete-2024_1920px_0034.jpg'
                         }
-                        alt={title}
+                        alt={theme.title}
                         fill
                         className="object-cover"
                         priority
                     />
-                    {/* Gradient Overlay for Readability */}
-                    <div className={`absolute inset-0 ${getGradient()}`} />
+                    {/* Unified green overlay (shared across all universes) */}
+                    <div className="absolute inset-0 bg-[#02664b]/55" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#02664b]/90 via-[#02664b]/30 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-bl from-[#FFD700]/10 via-transparent to-transparent" />
 
-                    {/* Decorative Blur Elements */}
+                    {/* Decorative blur */}
                     <div className="absolute top-0 right-0 w-1/2 h-full opacity-30 pointer-events-none">
-                        <div className={`absolute -top-20 -right-20 w-96 h-96 rounded-full blur-[120px] ${categoryKey === 'aquatic' ? 'bg-cyan-400' : 'bg-orange-400'
-                            }`} />
+                        <div className="absolute -top-20 -right-20 w-96 h-96 rounded-full blur-[120px] bg-orange-400" />
                     </div>
                 </div>
 
@@ -117,10 +90,10 @@ export default async function CategoryPage({
                 <div className="container-padded relative z-10">
                     <div className="backdrop-blur-sm bg-white/10 rounded-3xl p-8 border border-white/20 shadow-2xl max-w-4xl">
                         <h1 className="font-display font-black text-4xl md:text-6xl text-white mb-4 drop-shadow-lg">
-                            {title}
+                            {theme.title}
                         </h1>
                         <p className="text-lg md:text-xl text-white/95 max-w-2xl leading-relaxed drop-shadow-md">
-                            {description}
+                            {theme.description}
                         </p>
                     </div>
                 </div>
@@ -134,13 +107,13 @@ export default async function CategoryPage({
             {/* Content Grid */}
             <section className="pb-20 pt-4">
                 <div className="container-padded">
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div className="space-y-6 max-w-3xl mx-auto">
                         {items.length > 0 ? (
                             items.map((attr) => (
-                                <AttractionCard key={attr.id} attraction={attr} />
+                                <AttractionCard key={attr.id} attraction={attr} variant={categoryKey} />
                             ))
                         ) : (
-                            <div className="col-span-full text-center py-12 text-gray-500">
+                            <div className="text-center py-12 text-gray-500">
                                 <p className="text-xl">Aucune attraction ne correspond à ce filtre.</p>
                             </div>
                         )}

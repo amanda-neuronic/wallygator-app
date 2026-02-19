@@ -11,7 +11,7 @@ export default function OpeningHours() {
     const closingTime = "18h00";
 
     return (
-        <section className="relative z-40 bg-[var(--color-neutral)] pt-0 pb-0" id="opening-hours">
+        <section className="relative z-40 bg-[var(--color-surface-base)] pt-0 pb-0" id="opening-hours">
             <div className="container-padded relative -top-16 md:-top-32 mb-[-4rem] md:mb-[-6rem]">
                 <div className="relative bg-white/90 backdrop-blur-xl rounded-3xl md:rounded-[2.5rem] p-6 md:p-10 shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-8 border border-white/50 overflow-hidden">
 

@@ -1,24 +1,23 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
+import { type UniverseKey, getUniverseTheme } from "../lib/universe-theme";
 
 interface AttractionFilterProps {
-    variant: "mechanical" | "aquatic";
+    variant: UniverseKey;
 }
 
-const FILTERS = {
+const FILTERS: Record<UniverseKey, { label: string; value: string }[]> = {
     mechanical: [
         { label: "Toutes", value: "all" },
         { label: "Frissons", value: "frissons" },
         { label: "Famille", value: "famille" },
-        { label: "Enfants", value: "enfants" },
         { label: "Spectacles", value: "spectacles" },
     ],
     aquatic: [
         { label: "Toutes", value: "all" },
         { label: "Famille", value: "famille" },
         { label: "Sensations", value: "sensations" },
-        { label: "Enfants", value: "enfants" },
         { label: "Détente", value: "detente" },
     ],
 };
@@ -28,6 +27,7 @@ export default function AttractionFilter({ variant }: AttractionFilterProps) {
     const searchParams = useSearchParams();
     const currentFilter = searchParams.get("filter") || "all";
 
+    const theme = getUniverseTheme(variant);
     const filters = FILTERS[variant];
 
     const handleFilterClick = (value: string) => {
@@ -38,19 +38,6 @@ export default function AttractionFilter({ variant }: AttractionFilterProps) {
             params.set("filter", value);
         }
         router.push(`?${params.toString()}`, { scroll: false });
-    };
-
-    // Determine active styles based on variant
-    const getActiveStyle = () => {
-        if (variant === "aquatic") {
-            return "bg-gradient-to-r from-cyan-500 to-blue-500 text-white shadow-md border-transparent";
-        }
-        // Mechanical (Green)
-        return "bg-gradient-to-r from-lime-500 to-green-600 text-white shadow-md border-transparent";
-    };
-
-    const getInactiveStyle = () => {
-        return "bg-white text-gray-600 border border-gray-200 hover:bg-gray-50 hover:border-gray-300";
     };
 
     return (
@@ -65,8 +52,8 @@ export default function AttractionFilter({ variant }: AttractionFilterProps) {
                         className={`
               px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300 transform
               ${isActive
-                                ? `${getActiveStyle()} scale-105`
-                                : `${getInactiveStyle()} hover:-translate-y-0.5`
+                                ? `${theme.filterActiveClass} scale-105`
+                                : `bg-white text-gray-600 border border-gray-200 hover:bg-gray-50 hover:border-gray-300 hover:-translate-y-0.5`
                             }
             `}
                     >

@@ -176,6 +176,37 @@
       var(--color-aqua-blue-light) 100%);
 }
 
+.bg-gradient-unified-hero {
+  /* Unified Hero Gradient: Green #3E9B4E to Yellow #FFD700 */
+  background: linear-gradient(135deg,
+      #3E9B4E 0%,
+      #FFD700 100%);
+}
+
+.bg-gradient-unified-footer {
+  /* Unified Footer Gradient: Dark Green #05694B to Mid Green #3E9B4E */
+  background: linear-gradient(to bottom,
+      #05694B 0%,
+      #3E9B4E 100%);
+}
+
+/* ========================================
+   UNIVERSE THEME SCOPING
+   Applied to <main> to scope universe-specific overrides
+   ======================================== */
+
+.theme-mechanical {
+  --universe-primary: var(--waly-green-dark);
+  --universe-accent: var(--waly-green-mid);
+  --universe-light: var(--waly-green-light);
+}
+
+.theme-aquatic {
+  --universe-primary: var(--aqua-blue-dark);
+  --universe-accent: var(--aqua-blue-light);
+  --universe-light: var(--aqua-blue-light);
+}
+
 /* ========================================
    TYPOGRAPHY UTILITIES - CHARTE WEB 2026
    ======================================== */

@@ -8,9 +8,8 @@ interface FooterProps {
 }
 
 export default function Footer({ variant = 'default' }: FooterProps) {
-    // Minimal design: Slate gradient for all variants
-    // Subtle, professional, high contrast
-    const footerBg = 'bg-gradient-to-b from-slate-800 to-slate-900';
+    // Unified green gradient for all variants
+    const footerBg = 'bg-gradient-unified-footer';
 
     return (
         <footer className={`${footerBg} text-white overflow-hidden relative`}>
@@ -74,10 +73,10 @@ export default function Footer({ variant = 'default' }: FooterProps) {
                     <div>
                         <h4 className="font-bold text-lg mb-6 text-white">Le Parc</h4>
                         <ul className="space-y-4 text-white/70 text-sm">
-                            <li><a href="#attractions" className="hover:text-[var(--mechanical-light)] font-medium transition-colors">Attractions</a></li>
-                            <li><a href="#services" className="hover:text-[var(--mechanical-light)] font-medium transition-colors">Restaurants & Boutiques</a></li>
-                            <li><a href="#" className="hover:text-[var(--mechanical-light)] font-medium transition-colors">Plan du parc</a></li>
-                            <li><a href="#" className="hover:text-[var(--mechanical-light)] font-medium transition-colors">Calendrier & Horaires</a></li>
+                            <li><a href="#attractions" className="hover:text-[var(--waly-green-light)] font-medium transition-colors">Attractions</a></li>
+                            <li><a href="#services" className="hover:text-[var(--waly-green-light)] font-medium transition-colors">Restaurants & Boutiques</a></li>
+                            <li><a href="#" className="hover:text-[var(--waly-green-light)] font-medium transition-colors">Plan du parc</a></li>
+                            <li><a href="#" className="hover:text-[var(--waly-green-light)] font-medium transition-colors">Calendrier & Horaires</a></li>
                         </ul>
                     </div>
 
@@ -85,10 +84,10 @@ export default function Footer({ variant = 'default' }: FooterProps) {
                     <div>
                         <h4 className="font-bold text-lg mb-6 text-white">Infos Pratiques</h4>
                         <ul className="space-y-4 text-white/70 text-sm">
-                            <li><a href="#pricing" className="hover:text-[var(--mechanical-light)] font-medium transition-colors">Billetterie</a></li>
-                            <li><a href="#access" className="hover:text-[var(--mechanical-light)] font-medium transition-colors">Comment venir ?</a></li>
-                            <li><a href="#faq" className="hover:text-[var(--mechanical-light)] font-medium transition-colors">FAQ</a></li>
-                            <li><a href="#" className="hover:text-[var(--mechanical-light)] font-medium transition-colors">Accessibilité PMR</a></li>
+                            <li><a href="#pricing" className="hover:text-[var(--waly-green-light)] font-medium transition-colors">Billetterie</a></li>
+                            <li><a href="#access" className="hover:text-[var(--waly-green-light)] font-medium transition-colors">Comment venir ?</a></li>
+                            <li><a href="#faq" className="hover:text-[var(--waly-green-light)] font-medium transition-colors">FAQ</a></li>
+                            <li><a href="#" className="hover:text-[var(--waly-green-light)] font-medium transition-colors">Accessibilité PMR</a></li>
                         </ul>
                     </div>
 
@@ -122,10 +121,10 @@ export default function Footer({ variant = 'default' }: FooterProps) {
                 <div className="border-t border-white/20 pt-8 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-white/50">
                     <p>© 2026 Walygator France. Tous droits réservés.</p>
                     <div className="flex gap-6 font-medium">
-                        <a href="#" className="hover:text-[var(--mechanical-light)] transition-colors">Mentions Légales</a>
-                        <a href="#" className="hover:text-[var(--mechanical-light)] transition-colors">CGV</a>
-                        <a href="#" className="hover:text-[var(--mechanical-light)] transition-colors">Politique de Confidentialité</a>
-                        <a href="#" className="hover:text-[var(--mechanical-light)] transition-colors">Recrutement</a>
+                        <a href="#" className="hover:text-[var(--waly-green-light)] transition-colors">Mentions Légales</a>
+                        <a href="#" className="hover:text-[var(--waly-green-light)] transition-colors">CGV</a>
+                        <a href="#" className="hover:text-[var(--waly-green-light)] transition-colors">Politique de Confidentialité</a>
+                        <a href="#" className="hover:text-[var(--waly-green-light)] transition-colors">Recrutement</a>
                     </div>
                     {/* Payment Icons */}
                     <div className="flex items-center gap-3">
