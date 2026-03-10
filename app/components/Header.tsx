@@ -179,38 +179,48 @@ export default function Header() {
                 </nav>
 
                 {/* ═══════════════════════════════════════════
-                    MOBILE MENU TOGGLE
+                    MOBILE MENU TOGGLE (+ Ticket Button)
                    ═══════════════════════════════════════════ */}
-                <button
-                    className={`lg:hidden relative z-[120] w-12 h-12 flex flex-col justify-center items-center gap-1.5 focus:outline-none group rounded-full transition-all duration-300 ${scrolled ? "bg-gray-50/50" : ""}`}
-                    onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                    aria-label="Menu"
-                >
-                    <span
-                        className={`block h-1 rounded-full transition-all duration-300 ease-out ${isMobileMenuOpen
-                            ? "w-8 rotate-45 translate-y-2.5 bg-white"
-                            : scrolled
-                                ? "w-8 bg-[var(--color-dark-blue)]"
-                                : "w-8 bg-white shadow-sm"
-                            } group-hover:w-10`}
-                    />
-                    <span
-                        className={`block h-1 rounded-full transition-all duration-300 ease-out ${isMobileMenuOpen
-                            ? "w-10 opacity-0 translate-x-10"
-                            : scrolled
-                                ? "w-6 bg-[var(--color-dark-blue)]"
-                                : "w-6 bg-white shadow-sm"
-                            } group-hover:w-10`}
-                    />
-                    <span
-                        className={`block h-1 rounded-full transition-all duration-300 ease-out ${isMobileMenuOpen
-                            ? "w-8 -rotate-45 -translate-y-2.5 bg-white"
-                            : scrolled
-                                ? "w-8 bg-[var(--color-dark-blue)]"
-                                : "w-8 bg-white shadow-sm"
-                            } group-hover:w-10`}
-                    />
-                </button>
+                <div className="lg:hidden flex items-center gap-3 relative z-[120]">
+                    {/* <Link
+                        href="/tarifs"
+                        className={`flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-waly-cta text-white shadow-lg active:scale-95 transition-all text-xs font-black uppercase tracking-wider`}
+                    >
+                        <Ticket className="w-4 h-4" />
+                        <span>Tickets</span>
+                    </Link> */}
+
+                    <button
+                        className={`relative w-12 h-12 flex flex-col justify-center items-center gap-1.5 focus:outline-none group rounded-full transition-all duration-300 ${scrolled ? "bg-gray-50/50" : ""}`}
+                        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                        aria-label="Menu"
+                    >
+                        <span
+                            className={`block h-1 rounded-full transition-all duration-300 ease-out ${isMobileMenuOpen
+                                ? "w-8 rotate-45 translate-y-2.5 bg-white"
+                                : scrolled
+                                    ? "w-8 bg-[var(--color-dark-blue)]"
+                                    : "w-8 bg-white shadow-sm"
+                                } group-hover:w-10`}
+                        />
+                        <span
+                            className={`block h-1 rounded-full transition-all duration-300 ease-out ${isMobileMenuOpen
+                                ? "w-10 opacity-0 translate-x-10"
+                                : scrolled
+                                    ? "w-6 bg-[var(--color-dark-blue)]"
+                                    : "w-6 bg-white shadow-sm"
+                                } group-hover:w-10`}
+                        />
+                        <span
+                            className={`block h-1 rounded-full transition-all duration-300 ease-out ${isMobileMenuOpen
+                                ? "w-8 -rotate-45 -translate-y-2.5 bg-white"
+                                : scrolled
+                                    ? "w-8 bg-[var(--color-dark-blue)]"
+                                    : "w-8 bg-white shadow-sm"
+                                } group-hover:w-10`}
+                        />
+                    </button>
+                </div>
 
                 {/* ═══════════════════════════════════════════
                     MOBILE OVERLAY — Accordion Sections

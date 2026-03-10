@@ -72,12 +72,33 @@ export default function FAQ() {
                     ))}
                 </div>
 
-                <div className="mt-12 text-center p-8 bg-gray-50 rounded-2xl border border-gray-100">
-                    <p className="text-gray-600 mb-4">Vous n&apos;avez pas trouvé votre réponse ?</p>
-                    <a href="mailto:contact@walygator.fr" className="text-[var(--color-primary)] font-bold text-lg hover:underline inline-flex items-center gap-2">
-                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                        Contacter le support client
-                    </a>
+                {/* Support Card — Mascota6 leaning/peeking pose integrated into card design */}
+                <div className="mt-12 relative bg-gradient-to-br from-[var(--color-primary)]/5 to-[var(--color-primary)]/10 rounded-2xl border border-[var(--color-primary)]/15 overflow-visible">
+                    <div className="flex items-end gap-0 pt-6 pb-6 pl-0 pr-8">
+
+                        {/* Mascota6 — leaning over the card, peeking from left edge */}
+                        <div className="flex-shrink-0 self-end -mb-6 -ml-2 relative z-10">
+                            <img
+                                src="/images/Mascota6.png"
+                                alt="Waly est là pour vous aider"
+                                className="w-32 sm:w-36 md:w-44 drop-shadow-2xl select-none"
+                            />
+                        </div>
+
+                        {/* Text content */}
+                        <div className="flex-1 pl-4 sm:pl-6 py-2">
+                            <p className="text-[var(--color-primary)] font-bold text-sm uppercase tracking-widest mb-1">
+                                Waly est là pour vous !
+                            </p>
+                            <p className="text-gray-600 mb-4 text-sm sm:text-base">
+                                Vous n&apos;avez pas trouvé votre réponse ?
+                            </p>
+                            <a href="mailto:contact@walygator.fr" className="inline-flex items-center gap-2 bg-[var(--color-primary)] text-white font-bold px-5 py-2.5 rounded-full hover:bg-[var(--color-primary)]/90 transition-colors shadow-md text-sm sm:text-base">
+                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                Contacter le support client
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>

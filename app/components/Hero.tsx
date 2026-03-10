@@ -7,7 +7,7 @@ type HeroProps = {
 export default function Hero({ variant = 'immersive' }: HeroProps) {
     return (
         <section className="relative min-h-[90dvh] w-full overflow-hidden flex items-center justify-center bg-[var(--color-primary)]">
-            {/* Background Image - Replaces Gradient */}
+            {/* Background Image */}
             <div className="absolute inset-0 z-0 select-none">
                 <div className="absolute inset-0">
                     <img
@@ -26,7 +26,7 @@ export default function Hero({ variant = 'immersive' }: HeroProps) {
                 {/* 3. Top strip for header readability */}
                 <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-transparent z-10" />
 
-                {/* 4. Subtle warm accent top-right (brand yellow, very faint) */}
+                {/* 4. Subtle warm accent top-right */}
                 <div className="absolute inset-0 bg-gradient-to-bl from-[#FFD700]/10 via-transparent to-transparent z-10" />
             </div>
 
@@ -53,9 +53,16 @@ export default function Hero({ variant = 'immersive' }: HeroProps) {
                         Le mix parfait entre sensations fortes et fraîcheur aquatique.
                         <strong className="block mt-2 text-white drop-shadow-md">Walygator + Aqualand = 1 Billet</strong>
                     </p>
+
+                    {/* Mobile-only CTA */}
+                    {/* <div className="lg:hidden">
+                        <Button variant="cta" className="h-14 text-lg shadow-2xl px-8">
+                            🎟️ Réserver Maintenant
+                        </Button>
+                    </div> */}
                 </div>
 
-                {/* Right Column: Ticket Module (High Conversion Area) */}
+                {/* Right Column: Ticket Module */}
                 <div className="w-full max-w-md mx-auto lg:mr-0 bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 shadow-2xl relative animate-float">
                     {/* Badge */}
                     <div className="absolute -top-4 right-6 bg-gradient-to-r from-[var(--cta-orange)] to-[var(--cta-yellow)] text-white px-4 py-1 rounded-full text-xs font-black uppercase tracking-wide shadow-xl transform rotate-2">
@@ -94,7 +101,17 @@ export default function Hero({ variant = 'immersive' }: HeroProps) {
                 </div>
             </div>
 
-            {/* Wave Divider - Standardized */}
+            {/* Mascot — Desktop: grounded on wave divider, large & impactful */}
+            <div className="absolute bottom-0 right-8 lg:right-20 xl:right-32 z-25 pointer-events-none select-none hidden sm:block">
+                <img
+                    src="/images/Mascota1.png"
+                    alt="Waly — la mascotte de Walygator"
+                    className="w-40 sm:w-44 md:w-52 lg:w-60 xl:w-72 drop-shadow-2xl"
+                    style={{ animation: 'mascot-float 3s ease-in-out infinite' }}
+                />
+            </div>
+
+            {/* Wave Divider */}
             <div className="absolute bottom-0 left-0 w-full overflow-hidden leading-none z-30 pointer-events-none">
                 <svg
                     className="relative block w-[calc(100%+1.3px)] h-[60px] md:h-[100px]"
